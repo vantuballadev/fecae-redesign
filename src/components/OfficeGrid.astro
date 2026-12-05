@@ -1,0 +1,45 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  offices: { city: string; address: string[]; note?: string }[];
+  headingLevel?: "h2" | "h3";
+  showDirections?: boolean;
+}
+
+const { offices, headingLevel = "h3", showDirections = true } = Astro.props;
+const Heading = headingLevel;
+---
+
+<div class="office-grid">
+  {
+    offices.map((office) => (
+      <div class="office">
+        <Heading>
+          <Icon name="pin" size={17} />
+          {office.city}
+        </Heading>
+        <address>
+          {office.address.map((line) => (
+            <>
+              {line}
+              <br />
+            </>
+          ))}
+        </address>
+        {office.note && <span class="office-note">{office.note}</span>}
+        {showDirections && (
+          <a
+            class="arrow-link"
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.address.join(", "))}`}
+            rel="noopener"
+            style="margin-top:.7rem; font-size:.82rem;"
+          >
+            Get directions
+            <Icon name="directions" size={15} />
+          </a>
+        )}
+      </div>
+    ))
+  }
+</div>

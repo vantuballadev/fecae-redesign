@@ -1,0 +1,499 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import CtaBand from "../components/CtaBand.astro";
+import OfficeGrid from "../components/OfficeGrid.astro";
+import { site, offices } from "../data/site";
+import { services } from "../data/services";
+import { sessions } from "../data/sessions";
+import { testimonials } from "../data/testimonials";
+import { resourceCategories } from "../data/resources";
+
+const support = [
+  {
+    icon: "handshake",
+    title: "Personalized support",
+    text: "Every family is different. We start with your goals, your routines and what matters most to you.",
+  },
+  {
+    icon: "blocks",
+    title: "Child development",
+    text: "Information and assessments that help you understand where your child is now and what comes next.",
+  },
+  {
+    icon: "book",
+    title: "Parent education",
+    text: "Practical ideas you can use at home, from infant cues to routines, play and behaviour.",
+  },
+  {
+    icon: "spark",
+    title: "Early intervention",
+    text: "Acting early, when support makes the biggest difference for young children and their families.",
+  },
+  {
+    icon: "users",
+    title: "Community partnerships",
+    text: "Warm connections to schools, health services and community agencies when another resource fits better.",
+  },
+];
+
+const commitments = [
+  {
+    icon: "check",
+    title: "Free and voluntary",
+    text: "There is no cost to families, and every service is your choice.",
+  },
+  {
+    icon: "shield",
+    title: "Confidential",
+    text: "Your family's information stays private and is shared only with your consent.",
+  },
+  {
+    icon: "users",
+    title: "Experienced educators",
+    text: "Family educators with strong educational backgrounds and years of experience.",
+  },
+  {
+    icon: "heart",
+    title: "Individualized support",
+    text: "Goals and support shaped around your child's individual needs and potential.",
+  },
+  {
+    icon: "home",
+    title: "Community-based",
+    text: "Services delivered at home, at school and in your own community.",
+  },
+  {
+    icon: "clock",
+    title: "Birth to 8 years",
+    text: "Support for families from the earliest months through the early school years.",
+  },
+];
+
+const formatMonth = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleString("en-CA", { month: "short" });
+const formatDay = (iso: string) => new Date(`${iso}T12:00:00`).getDate();
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  name: site.name,
+  alternateName: "FECAE",
+  url: site.url,
+  logo: "https://www.fecae.com/images/fecae-logo-full.png",
+  description: site.description,
+  email: site.email,
+  telephone: "+1-855-238-3694",
+  sameAs: [site.facebook],
+  address: offices.map((office) => ({
+    "@type": "PostalAddress",
+    streetAddress: office.address[0],
+    addressLocality: office.city,
+    addressRegion: "NB",
+    addressCountry: "CA",
+  })),
+  areaServed: "Anglophone East region, New Brunswick, Canada",
+};
+---
+
+<Base
+  title={site.name}
+  description="FECAE is a free, voluntary early intervention agency supporting families with children birth to 8 across the Anglophone East region of New Brunswick. Home visiting, parenting groups, screening and referrals."
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Partners in Parenting</span>
+        <h1>
+          Supporting Families.<br />
+          Nurturing <span class="accent">Young Minds.</span>
+        </h1>
+        <p class="hero-lead">
+          Helping parents and caregivers support their children's growth,
+          development and potential through early intervention, education and
+          meaningful community connections.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/programs">
+            Explore Our Services
+            <Icon name="arrow" size={17} stroke={2} />
+          </a>
+          <a class="btn btn--ghost" href="/referrals">Make a Referral</a>
+        </div>
+        <ul class="hero-meta">
+          <li><Icon name="check" size={16} stroke={2.2} /> Free &amp; voluntary</li>
+          <li><Icon name="check" size={16} stroke={2.2} /> Birth to 8 years</li>
+          <li><Icon name="pin" size={16} stroke={2.2} /> 4 offices in Anglophone East</li>
+        </ul>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="/images/hero-family.jpg"
+          alt="A parent and their toddler playing with wooden blocks on the living room floor"
+          width="1184"
+          height="880"
+          fetchpriority="high"
+        />
+        <div class="hero-badge">
+          <span class="icon-badge">
+            <Icon name="home" size={21} />
+          </span>
+          <div>
+            <strong>≈ 300 children</strong>
+            <span>supported through home visits each month</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section">
+    <div class="container split">
+      <div class="split__media">
+        <img
+          src="/images/home-visit.jpg"
+          alt="A family educator talking with a mother holding her baby during a home visit"
+          width="1184"
+          height="880"
+          loading="lazy"
+        />
+        <div class="split__panel">
+          <strong>1 of 7</strong>
+          <span>Early Intervention agencies serving families across New Brunswick</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">About FECAE</span>
+        <h2 class="section-title">Local support, part of a provincial network</h2>
+        <p class="section-lead">
+          Family &amp; Early Childhood Anglophone East Inc. is one of seven Early
+          Intervention agencies providing services to families and children
+          throughout New Brunswick. Each agency is governed by a volunteer Board
+          of Directors and is a registered not-for-profit organization.
+        </p>
+        <p class="mt-2" style="color: var(--muted);">
+          We are contracted by the Department of Education and Early Childhood
+          Development, and we are committed to assisting parents with the
+          challenging task of raising young children according to their
+          individual needs and potential.
+        </p>
+        <ul class="check-list">
+          <li>Registered not-for-profit, governed by a volunteer Board of Directors</li>
+          <li>Contracted by the Department of Education and Early Childhood Development</li>
+          <li>Free and voluntary services for families with children from birth to 8 years</li>
+          <li>Your family's information remains confidential</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--blue" href="/about">
+            Learn More About Us
+            <Icon name="arrow" size={17} stroke={2} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Programs &amp; Services</span>
+        <h2 class="section-title">Support that meets your family where you are</h2>
+        <p class="section-lead">
+          From home visits to school transition support, our services are built
+          around the everyday realities of raising young children.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        {
+          services.map((service) => (
+            <article class="card card--hover service-card">
+              <span class="icon-badge">
+                <Icon name={service.icon} size={25} />
+              </span>
+              <h3 class="card-title">{service.title}</h3>
+              <p class="card-text">{service.summary}</p>
+              <a class="arrow-link" href={`/programs/${service.slug}`}>
+                Learn more
+                <Icon name="arrow" size={15} stroke={2} />
+                <span class="sr-only">about {service.title}</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="section-foot">
+        <a class="btn btn--ghost" href="/programs">
+          View all programs &amp; services
+          <Icon name="arrow" size={16} stroke={2} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we support -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--wide">
+        <span class="eyebrow">How we support families</span>
+        <h2 class="section-title">A relationship, not a checklist</h2>
+        <p class="section-lead">
+          Our educators build a trusted relationship with each family, then offer
+          the information, encouragement and connections that fit that family's
+          goals.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        {
+          support.map((item) => (
+            <div class="feature">
+              <span class="icon-badge">
+                <Icon name={item.icon} size={23} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+        <div class="feature" style="background: var(--sky-50); border-color: #d5e8f6;">
+          <span class="icon-badge" style="background: var(--white);">
+            <Icon name="phone" size={23} />
+          </span>
+          <h3>Start with a conversation</h3>
+          <p>
+            Tell us what is on your mind. We will talk through your questions and
+            find the right next step together.
+          </p>
+          <a class="arrow-link" href="/contact" style="margin-top: .8rem;">
+            Contact us
+            <Icon name="arrow" size={15} stroke={2} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Groups & sessions -->
+  <section class="section section--pale">
+    <div class="container split split--reverse">
+      <div class="split__media">
+        <img
+          src="/images/playgroup.jpg"
+          alt="Parents and toddlers playing together in a bright community playroom"
+          width="1392"
+          height="752"
+          loading="lazy"
+        />
+      </div>
+
+      <div>
+        <span class="eyebrow">Groups &amp; upcoming sessions</span>
+        <h2 class="section-title">Learn together, close to home</h2>
+        <p class="section-lead">
+          Our group programs bring parents and children together to share ideas,
+          practise new strategies and connect with other families.
+        </p>
+
+        <div class="grid mt-3" style="gap: 1rem;">
+          {
+            sessions.map((session) => (
+              <article class="session-card">
+                <div class="date-badge">
+                  <span class="month">{formatMonth(session.start)}</span>
+                  <span class="day">{formatDay(session.start)}</span>
+                </div>
+                <div>
+                  <h3 class="session-title">{session.title}</h3>
+                  <ul class="session-meta">
+                    <li><Icon name="calendar" size={14} /> {session.dates}</li>
+                    <li><Icon name="clock" size={14} /> {session.time}</li>
+                    <li><Icon name="pin" size={14} /> {session.location}</li>
+                  </ul>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <p style="margin-top:1rem; font-size:.82rem; color:var(--muted); font-style:italic;">
+          Dates as currently published — please contact us to confirm the next
+          intake.
+        </p>
+
+        <div class="btn-row">
+          <a class="btn btn--blue" href="/sessions">See all upcoming sessions</a>
+          <a class="btn btn--ghost" href="/groups">Explore our groups</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose -->
+  <section class="section section--navy">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why families choose FECAE</span>
+        <h2 class="section-title">Support you can trust, at your pace</h2>
+        <p class="section-lead">
+          We have been walking alongside families in the Anglophone East region
+          since 2013, with services designed around real family life.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        {
+          commitments.map((item) => (
+            <div class="feature">
+              <span class="icon-badge">
+                <Icon name={item.icon} size={23} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">From our families</span>
+        <h2 class="section-title">What parents tell us</h2>
+        <p class="section-lead">
+          These are comments shared with us by families in our programs.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        {
+          testimonials.map((item) => (
+            <figure class="quote-card">
+              <Icon name="quote" size={28} class="quote-mark" />
+              <blockquote>{item.quote}</blockquote>
+              <figcaption class="quote-person">
+                <span class="quote-avatar" aria-hidden="true">
+                  {item.name
+                    .split(" ")
+                    .map((part) => part[0])
+                    .join("")
+                    .slice(0, 2)}
+                </span>
+                <div>{item.name}</div>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Community resources</span>
+        <h2 class="section-title">Helpful links for parents and partners</h2>
+        <p class="section-lead">
+          Parenting programs, child development supports, local libraries and
+          school information — gathered in one place for families and the
+          professionals who support them.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/resources">
+            Explore Links &amp; Resources
+            <Icon name="arrow" size={17} stroke={2} />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid" style="gap: .85rem;">
+        {
+          resourceCategories.map((category, index) => (
+            <a
+              class="card card--hover"
+              href={`/resources#${["parenting", "development", "libraries", "school"][index]}`}
+              style="text-decoration: none; display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem;"
+            >
+              <span class="icon-badge icon-badge--sm">
+                <Icon name={category.icon} size={20} />
+              </span>
+              <span style="flex: 1;">
+                <span
+                  style="display:block; font-family: var(--font-display); font-weight: 600; color: var(--navy);"
+                >
+                  {category.title}
+                </span>
+                <span style="display:block; font-size: .84rem; color: var(--muted);">
+                  {category.links.length} links
+                </span>
+              </span>
+              <Icon name="arrow" size={17} stroke={2} />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <!-- Contact -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2 class="section-title">We are here across Anglophone East</h2>
+        <p class="section-lead">
+          Reach our team by phone or email, or visit one of our four offices. If
+          you are not sure who to ask for, start with reception — we will connect
+          you with the right person.
+        </p>
+      </div>
+
+      <div class="split" style="align-items: start;">
+        <div>
+          <ul class="contact-list">
+            <li>
+              <span class="icon-badge"><Icon name="phone" size={19} /></span>
+              <div>
+                <span class="contact-label">Toll-free</span>
+                <a class="contact-value" href="tel:+18552383694">{site.tollFree}</a>
+                <span class="contact-label mt-1">Local</span>
+                <a class="contact-value" href="tel:+15068533061">{site.local}</a>
+                <span class="contact-label mt-1">Fax</span>
+                <span class="contact-value">{site.fax}</span>
+              </div>
+            </li>
+            <li>
+              <span class="icon-badge"><Icon name="mail" size={19} /></span>
+              <div>
+                <span class="contact-label">Email</span>
+                <a class="contact-value" href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
+            </li>
+          </ul>
+
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/contact">Contact us</a>
+            <a class="btn btn--ghost" href="/referrals">Make a referral</a>
+          </div>
+        </div>
+
+        <div>
+          <OfficeGrid offices={offices} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

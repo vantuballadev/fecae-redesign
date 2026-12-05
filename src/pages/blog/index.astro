@@ -1,0 +1,74 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { posts } from "../../data/blog";
+
+const iconFor = (category: string) => {
+  switch (category) {
+    case "Calm":
+      return "heart";
+    case "Play":
+      return "blocks";
+    case "Children":
+      return "users";
+    default:
+      return "book";
+  }
+};
+---
+
+<Base
+  title="Blog"
+  description="Play ideas, book suggestions and parenting reflections from the family educators at Family & Early Childhood Anglophone East."
+>
+  <PageHero
+    eyebrow="Blog"
+    title="Ideas for play, learning and everyday parenting"
+    lead="Activity ideas, book suggestions and reflections from our family educators — practical things you can try with your child at home."
+    current="Blog"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="notice">
+        <Icon name="external" size={19} />
+        <p>
+          <strong>Our article archive.</strong> These posts were written by our
+          team and are hosted on our previous website, so they open in a new tab.
+        </p>
+      </div>
+
+      <div class="post-grid mt-4">
+        {
+          posts.map((post) => (
+            <a class="post-card" href={post.href} target="_blank" rel="noopener">
+              <div class="post-card__thumb">
+                <Icon name={iconFor(post.category)} size={38} />
+              </div>
+              <div class="post-card__body">
+                <div class="post-card__meta">
+                  <span class="category-chip">{post.category}</span>
+                  <time datetime={post.date}>{post.displayDate}</time>
+                </div>
+                <h2>{post.title}</h2>
+                <p>{post.excerpt}</p>
+                <span class="arrow-link">
+                  Read more
+                  <Icon name="external" size={14} />
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Questions about your child?"
+    headline="Reading is a great start. A conversation can help too."
+    text="If something you have read here raises a question about your child's development, our family educators are happy to talk it through."
+  />
+</Base>

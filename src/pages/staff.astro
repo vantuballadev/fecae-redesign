@@ -1,0 +1,136 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { staff } from "../data/staff";
+import { site } from "../data/site";
+
+const sections: { title: string; description: string; group: string }[] = [
+  {
+    title: "Leadership & administration",
+    description:
+      "The team that guides the agency, supervises our family educators and keeps the office running.",
+    group: "Leadership & administration",
+  },
+  {
+    title: "Family educators",
+    description:
+      "Our family educators deliver home visits, groups and one-to-one support across the region.",
+    group: "Family educators",
+  },
+  {
+    title: "Early Years Evaluation team",
+    description:
+      "Three educators oversee, organize and implement the EYE-DA kindergarten screening in 25 Anglophone East schools.",
+    group: "EYE-DA team",
+  },
+];
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+---
+
+<Base
+  title="Staff"
+  description="Meet the FECAE team: family educators, reflective supervisors, the EYE-DA team and administrative staff supporting families across Anglophone East."
+>
+  <PageHero
+    eyebrow="Our team"
+    title="The people behind the support"
+    lead="Our family educators bring strong educational backgrounds and years of experience in family and early childhood education. Many have been with FECAE since the agency began in 2013."
+    current="Staff"
+  />
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="stat-strip">
+        <div class="stat">
+          <strong>21</strong>
+          <span>Staff listed on our team</span>
+        </div>
+        <div class="stat">
+          <strong>25</strong>
+          <span>Schools in the EYE-DA screening program</span>
+        </div>
+        <div class="stat">
+          <strong>2013</strong>
+          <span>Serving families since the agency began</span>
+        </div>
+        <div class="stat">
+          <strong>0–8</strong>
+          <span>Years — the ages we support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    sections.map((section) => {
+      const members = staff.filter((member) => member.group === section.group);
+      return (
+        <section class="section section--tight">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">{members.length} team members</span>
+              <h2 class="section-title">{section.title}</h2>
+              <p class="section-lead">{section.description}</p>
+            </div>
+
+            <div class="staff-grid">
+              {members.map((member) => (
+                <article class="staff-card">
+                  <div class="staff-avatar" aria-hidden="true">
+                    {initials(member.name)}
+                  </div>
+                  <div>
+                    <h3 class="staff-name">
+                      {member.name}
+                      {member.credentials && (
+                        <span class="staff-credentials">{member.credentials}</span>
+                      )}
+                    </h3>
+                    <p class="staff-role">{member.role}</p>
+                  </div>
+                  <p class="staff-bio">{member.bio}</p>
+                  <p class="staff-since">Part of the FECAE team since {member.since}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section class="section section--soft section--tight">
+    <div class="container">
+      <div class="notice">
+        <Icon name="mail" size={19} />
+        <p>
+          <strong>Looking for a specific person?</strong> Contact reception at
+          <a href="tel:+15068533061">{site.local}</a> or
+          <a href={`mailto:${site.email}`}>{site.email}</a> and we will connect you
+          with the right team member.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .staff-grid + .staff-grid {
+    margin-top: 0;
+  }
+
+  section + section .staff-grid {
+    margin-top: 0;
+  }
+</style>

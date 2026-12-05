@@ -1,0 +1,44 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+
+interface Props {
+  headline?: string;
+  text?: string;
+  eyebrow?: string;
+}
+
+const {
+  headline = "Every Child Deserves the Opportunity to Thrive.",
+  text = "If you know a family who could benefit from our services, we encourage you to connect with us.",
+  eyebrow = "Referrals",
+} = Astro.props;
+---
+
+<section class="section cta-band">
+  <div class="container">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">{eyebrow}</span>
+        <h2>{headline}</h2>
+        <p>{text}</p>
+      </div>
+
+      <div class="cta-card">
+        <h3>Make a referral or ask a question</h3>
+        <p>
+          Parents, legal guardians and professionals can refer a family. There is
+          no cost, and services are always voluntary.
+        </p>
+        <a class="btn btn--primary" href="/referrals">
+          Make a Referral
+          <Icon name="arrow" size={17} stroke={2} />
+        </a>
+        <a class="phone-link" href="tel:+18552383694">
+          <Icon name="phone" size={16} />
+          Or call us toll-free: {site.tollFree}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

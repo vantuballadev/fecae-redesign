@@ -1,0 +1,4 @@
+# Preview proposal — keep every response out of search engines.
+# Remove the X-Robots-Tag line when the site goes live.
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive

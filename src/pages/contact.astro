@@ -1,0 +1,220 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import OfficeGrid from "../components/OfficeGrid.astro";
+import { site, offices } from "../data/site";
+---
+
+<Base
+  title="Contact"
+  description={`Contact Family & Early Childhood Anglophone East. Toll-free ${site.tollFree}, local ${site.local}, email ${site.email}. Offices in Moncton, Salisbury, Hillsborough and Sackville.`}
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Have questions? Let's chat."
+    lead="Reach our reception team by phone or email, or send us a message using the form below. We will connect you with the right person."
+    current="Contact"
+  />
+
+  <section class="section">
+    <div class="container contact-layout">
+      <div>
+        <h2 class="section-title" style="font-size:clamp(1.4rem,2.4vw,1.8rem);">
+          Reach us directly
+        </h2>
+
+        <ul class="contact-list">
+          <li>
+            <span class="icon-badge"><Icon name="phone" size={19} /></span>
+            <div>
+              <span class="contact-label">Toll-free</span>
+              <a class="contact-value" href="tel:+18552383694">{site.tollFree}</a>
+            </div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="phone" size={19} /></span>
+            <div>
+              <span class="contact-label">Local</span>
+              <a class="contact-value" href="tel:+15068533061">{site.local}</a>
+            </div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="mail" size={19} /></span>
+            <div>
+              <span class="contact-label">Email</span>
+              <a class="contact-value" href={`mailto:${site.email}`}>{site.email}</a>
+            </div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="clipboard" size={19} /></span>
+            <div>
+              <span class="contact-label">Fax</span>
+              <span class="contact-value">{site.fax}</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="notice mt-4">
+          <Icon name="shield" size={19} />
+          <p>
+            <strong>Your privacy matters.</strong> Please do not include sensitive
+            personal or medical details in a first message. Our team will arrange
+            a private conversation with you.
+          </p>
+        </div>
+
+        <div class="card mt-4" style="background: var(--sky-50); border-color:#d8eaf7;">
+          <h3 class="card-title">Making a referral instead?</h3>
+          <p class="card-text">
+            Parents and professionals can use our referral page to share the
+            information our team needs to get started.
+          </p>
+          <a class="btn btn--primary btn--sm mt-3" href="/referrals">Go to referrals</a>
+        </div>
+      </div>
+
+      <div>
+        <form
+          class="form-card"
+          id="contact-form"
+          action={`mailto:${site.email}`}
+          method="post"
+          enctype="text/plain"
+        >
+          <h2 class="section-title" style="font-size:clamp(1.4rem,2.4vw,1.8rem);">
+            Send us a message
+          </h2>
+          <p style="margin-top:.5rem; font-size:.9rem; color:var(--muted);">
+            Fields marked with <span class="req">*</span> are required.
+          </p>
+
+          <div class="form-grid mt-3">
+            <div class="field">
+              <label for="name">Your name <span class="req">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email address <span class="req">*</span></label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+
+            <div class="field">
+              <label for="reason">What is this about?</label>
+              <select id="reason" name="reason">
+                <option>General question</option>
+                <option>Home visiting</option>
+                <option>Group-based parenting programs</option>
+                <option>Infant-parent attachment</option>
+                <option>Transition to school / EYE-DA</option>
+                <option>Developmental child care</option>
+                <option>Upcoming sessions</option>
+                <option>Something else</option>
+              </select>
+            </div>
+
+            <div class="field field--full">
+              <label for="message">Your message <span class="req">*</span></label>
+              <textarea id="message" name="message" required></textarea>
+              <span class="hint">
+                Please avoid sharing sensitive details here — we can arrange a
+                private conversation.
+              </span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">
+              Send message
+              <Icon name="arrow" size={16} stroke={2} />
+            </button>
+            <p class="form-note">
+              This form opens your email app to send the message to
+              {site.email}. You can also call {site.tollFree}.
+            </p>
+          </div>
+
+          <p
+            id="form-status"
+            role="status"
+            hidden
+            style="margin-top:1rem; font-size:.9rem; color:var(--blue);"
+          >
+            Your email app should now open with your message. If it does not,
+            please email us directly at {site.email}.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Our offices</span>
+        <h2 class="section-title">Four offices across Anglophone East</h2>
+        <p class="section-lead">
+          Call ahead so we can make sure the right team member is available when
+          you arrive.
+        </p>
+      </div>
+      <OfficeGrid offices={offices} />
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("form-status");
+    if (!form) return;
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const lines = [
+        `Name: ${data.get("name") || ""}`,
+        `Email: ${data.get("email") || ""}`,
+        `Phone: ${data.get("phone") || ""}`,
+        `Topic: ${data.get("reason") || ""}`,
+        "",
+        "Message:",
+        `${data.get("message") || ""}`,
+      ];
+      const subject = `Website message: ${data.get("reason") || "General question"}`;
+      window.location.href =
+        "mailto:reception@fecae.ca?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(lines.join("\n"));
+
+      if (status) status.hidden = false;
+    });
+  })();
+</script>
+
+<style>
+  .contact-layout {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .contact-layout {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import Icon from "./Icon.astro";
+import { site, offices } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-card">
+          <img
+            src="/images/fecae-logo-full.png"
+            alt="Family &amp; Early Childhood Anglophone East Inc. — Partners in Parenting"
+            width="1000"
+            height="682"
+            loading="lazy"
+          />
+        </div>
+        <p>
+          A free and voluntary early intervention agency supporting parents and
+          caregivers with the challenging task of raising young children,
+          according to each child's individual needs and potential.
+        </p>
+        <a class="footer-social" href={site.facebook} rel="noopener">
+          <Icon name="facebook" size={17} />
+          Follow us on Facebook
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/staff">Our Staff</a></li>
+          <li><a href="/groups">Groups</a></li>
+          <li><a href="/sessions">Upcoming Sessions</a></li>
+          <li><a href="/blog">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Programs</h2>
+        <ul>
+          <li><a href="/programs/home-visiting">Home Visiting</a></li>
+          <li><a href="/programs/group-based-parenting">Group-Based Parenting</a></li>
+          <li><a href="/programs/screening-referrals">Screening &amp; Referrals</a></li>
+          <li><a href="/programs/infant-parent-attachment">Infant-Parent Attachment</a></li>
+          <li><a href="/programs/transition-to-school">Transition to School</a></li>
+          <li><a href="/programs/developmental-child-care">Developmental Child Care</a></li>
+          <li><a href="/resources">Links &amp; Resources</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <ul class="footer-contact">
+          <li>
+            <Icon name="phone" size={16} />
+            <span>
+              <a href="tel:+18552383694">1-855-238-3694</a> (toll-free)<br />
+              <a href="tel:+15068533061">506-853-3061</a> (local)<br />
+              Fax: {site.fax}
+            </span>
+          </li>
+          <li>
+            <Icon name="mail" size={16} />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <Icon name="clipboard" size={16} />
+            <a href="/referrals">Make a referral</a>
+          </li>
+        </ul>
+
+        <div class="footer-offices">
+          {offices.map((office) => (
+            <div>
+              <h3>{office.city}</h3>
+              <address>
+                {office.address.map((line) => (
+                  <>{line}<br /></>
+                ))}
+              </address>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © {year} Family &amp; Early Childhood Anglophone East Inc. All rights reserved.
+      </p>
+      <p>
+        <a href="/contact">Contact</a> ·
+        <a href="/referrals">Referrals</a> ·
+        <a href={site.facebook} rel="noopener">Facebook</a>
+      </p>
+    </div>
+  </div>
+</footer>

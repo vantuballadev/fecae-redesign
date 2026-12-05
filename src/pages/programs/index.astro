@@ -1,0 +1,101 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { services } from "../../data/services";
+
+const steps = [
+  {
+    title: "Get in touch",
+    text: "Call, email or send a referral. Parents, legal guardians and professionals can all start the conversation.",
+  },
+  {
+    title: "Screening",
+    text: "We talk with you to understand your question and determine which service best fits your family's needs.",
+  },
+  {
+    title: "Support begins",
+    text: "A family educator works with you on the goals that matter to your family — at home, at school or in a group.",
+  },
+];
+---
+
+<Base
+  title="Programs & Services"
+  description="Explore FECAE services: home visiting, group-based parenting programs, screening and referrals, infant-parent attachment, transition to school and developmental child care."
+>
+  <PageHero
+    eyebrow="Programs & services"
+    title="Support for every stage, from birth to 8 years"
+    lead="Our services are free, voluntary and shaped around your family's goals. Explore what we offer, or contact us and we will help you find the right fit."
+    current="Programs & Services"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        {
+          services.map((service) => (
+            <article class="card card--hover service-card">
+              <span class="icon-badge">
+                <Icon name={service.icon} size={25} />
+              </span>
+              <h2 class="card-title" style="font-size: 1.12rem;">
+                {service.title}
+              </h2>
+              <p class="card-text">{service.summary}</p>
+              <a class="arrow-link" href={`/programs/${service.slug}`}>
+                Learn more
+                <Icon name="arrow" size={15} stroke={2} />
+                <span class="sr-only">about {service.title}</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Getting started</span>
+        <h2 class="section-title">How families begin</h2>
+        <p class="section-lead">
+          Requests for services can be made directly to our office. There is a
+          screening process to determine eligibility and which service best fits
+          your family's need.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        {
+          steps.map((step, index) => (
+            <div class="card">
+              <span
+                style="display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--navy); color:#fff; font-family:var(--font-display); font-weight:800;"
+                aria-hidden="true"
+              >
+                {index + 1}
+              </span>
+              <h3 class="card-title" style="font-size:1.08rem;">{step.title}</h3>
+              <p class="card-text">{step.text}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="notice mt-4">
+        <Icon name="shield" size={19} />
+        <p>
+          <strong>Free, voluntary and confidential.</strong> There is no cost to
+          families, services are always your choice, and your information is only
+          shared with other professionals with your consent.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

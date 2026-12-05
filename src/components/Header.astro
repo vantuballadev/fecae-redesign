@@ -1,0 +1,203 @@
+---
+import Icon from "./Icon.astro";
+import { nav, site } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const isActive = (href: string) => {
+  if (href === "/") return path === "/";
+  return path === href || path.startsWith(`${href}/`);
+};
+
+const programs = nav.find((item) => item.href === "/programs");
+const programsActive = isActive("/programs");
+
+const mobileLinks = nav.filter((item) => item.href !== "/programs" && item.href !== "/");
+---
+
+<header class="site-header">
+  <div class="header-main">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Family & Early Childhood Anglophone East — home">
+        <img
+          src="/images/fecae-mark.png"
+          alt=""
+          width="480"
+          height="203"
+          fetchpriority="high"
+        />
+        <span class="brand-text">
+          <span class="brand-name">Family &amp; Early Childhood</span>
+          <span class="brand-sub">Anglophone East Inc.</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+18552383694">
+          <Icon name="phone" size={16} />
+          <span>
+            <span class="header-phone__label">Toll-free</span>
+            {site.tollFree}
+          </span>
+        </a>
+
+        <a class="btn btn--primary btn--sm header-cta" href="/referrals">
+          Make a Referral
+          <Icon name="arrow" size={16} stroke={2} />
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+          data-menu-toggle
+        >
+          <Icon name="menu" size={19} />
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-nav-bar">
+    <div class="container">
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          {
+            nav.map((item) =>
+              item.children ? (
+                <li class="has-dropdown" data-dropdown>
+                  <button
+                    type="button"
+                    class:list={[
+                      "nav-link",
+                      "dropdown-toggle",
+                      { "is-current": programsActive },
+                    ]}
+                    aria-expanded="false"
+                    aria-controls="programs-menu"
+                  >
+                    {item.label}
+                    <Icon name="chevron" size={14} stroke={2.2} />
+                  </button>
+                  <ul class="dropdown" id="programs-menu">
+                    {item.children.map((child) => (
+                      <li>
+                        <a href={child.href}>{child.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li>
+                  <a
+                    class:list={["nav-link", { "is-current": isActive(item.href) }]}
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ),
+            )
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <div class="container">
+      <ul>
+        <li>
+          <a href="/" aria-current={isActive("/") ? "page" : undefined}>Home</a>
+        </li>
+        {nav
+          .filter((item) => item.href !== "/" && !item.children)
+          .slice(0, 1)
+          .map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        <li>
+          <span class="mobile-group-label">Programs &amp; Services</span>
+          <ul class="mobile-sub">
+            {programs?.children.map((child) => (
+              <li>
+                <a href={child.href}>{child.label}</a>
+              </li>
+            ))}
+          </ul>
+        </li>
+        {mobileLinks
+          .filter((item) => item.href !== "/about")
+          .map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+      </ul>
+      <a class="btn btn--primary" href="/referrals">Make a Referral</a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector("[data-menu-toggle]");
+    const mobileNav = document.getElementById("mobile-nav");
+
+    if (toggle && mobileNav) {
+      toggle.addEventListener("click", () => {
+        const open = mobileNav.hasAttribute("hidden");
+        if (open) {
+          mobileNav.removeAttribute("hidden");
+        } else {
+          mobileNav.setAttribute("hidden", "");
+        }
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute(
+          "aria-label",
+          open ? "Close navigation menu" : "Open navigation menu",
+        );
+        const label = toggle.querySelector("span");
+        if (label) label.textContent = open ? "Close" : "Menu";
+      });
+    }
+
+    // Desktop dropdown: click to open, Escape or outside click to close.
+    const dropdown = document.querySelector("[data-dropdown]");
+    if (dropdown) {
+      const button = dropdown.querySelector(".dropdown-toggle");
+
+      const close = () => {
+        dropdown.classList.remove("is-open");
+        button?.setAttribute("aria-expanded", "false");
+      };
+
+      button?.addEventListener("click", () => {
+        const open = !dropdown.classList.contains("is-open");
+        dropdown.classList.toggle("is-open", open);
+        button.setAttribute("aria-expanded", String(open));
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!dropdown.contains(event.target)) close();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && dropdown.classList.contains("is-open")) {
+          close();
+          button?.focus();
+        }
+      });
+    }
+  })();
+</script>

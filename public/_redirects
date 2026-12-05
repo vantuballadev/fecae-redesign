@@ -1,0 +1,11 @@
+# Preserve URLs from the previous Wix site (Cloudflare Pages redirects).
+/blog-1 /blog/ 301
+/blog-1/* /blog/ 301
+/post/* /blog/ 301
+/profile/* /staff/ 301
+/categories/* /blog/ 301
+/general-1 /referrals/ 301
+/links /resources/ 301
+/upcoming-sessions /sessions/ 301
+/about-us /about/ 301
+/services /programs/ 301

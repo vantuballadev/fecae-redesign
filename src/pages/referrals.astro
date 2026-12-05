@@ -1,0 +1,380 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+
+const steps = [
+  {
+    title: "We receive your referral",
+    text: "A referral can come from a parent or legal guardian, or from a professional who has obtained legal consent from the family.",
+  },
+  {
+    title: "Screening",
+    text: "There is a screening process to determine eligibility and which service best fits your family's needs.",
+  },
+  {
+    title: "We connect with you",
+    text: "A family educator contacts you to talk about your goals and arrange the next step, at a pace that works for you.",
+  },
+];
+---
+
+<Base
+  title="Referrals"
+  description="Refer a family to FECAE. Parents and legal guardians can refer themselves, and professionals can refer a family with consent. Free, voluntary and confidential early intervention services."
+>
+  <PageHero
+    eyebrow="Referrals"
+    title="Refer a family"
+    lead="If you are a professional who has a family who might benefit from our services, or a parent or guardian who would like additional support, you can complete a referral."
+    current="Referrals"
+  />
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid grid--2">
+        <article class="card" style="border-top:4px solid var(--blue);">
+          <span class="icon-badge"><Icon name="users" size={24} /></span>
+          <h2 class="card-title">Self-referral</h2>
+          <p class="card-text">
+            For parents and legal guardians who would like to refer their family
+            in for additional support.
+          </p>
+          <ul class="check-list">
+            <li>You do not need a professional to refer you</li>
+            <li>No cost, and services are always voluntary</li>
+            <li>Your information remains confidential</li>
+          </ul>
+          <a class="btn btn--primary btn--sm mt-3" href="#referral-form">
+            Start a self-referral
+          </a>
+        </article>
+
+        <article class="card" style="border-top:4px solid var(--blue-mid);">
+          <span class="icon-badge"><Icon name="clipboard" size={24} /></span>
+          <h2 class="card-title">External referral</h2>
+          <p class="card-text">
+            For professionals looking to refer a family for services on their
+            behalf.
+          </p>
+          <ul class="check-list">
+            <li>Please obtain legal consent from the parent or legal guardian first</li>
+            <li>Include the family's contact details and the reason for the referral</li>
+            <li>We will follow up with the family directly</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm mt-3" href="#referral-form">
+            Refer a family
+          </a>
+        </article>
+      </div>
+
+      <div class="notice mt-4">
+        <Icon name="shield" size={19} />
+        <p>
+          <strong>Consent and confidentiality.</strong> Parents, legal guardians
+          and professionals — having obtained legal consent from parents or legal
+          guardians — are able to refer in potential children and families. All
+          information remains confidential and is only shared with other
+          professionals with consent.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="referral-form" style="scroll-margin-top:5rem;">
+    <div class="container referral-layout">
+      <div>
+        <span class="eyebrow">Referral form</span>
+        <h2 class="section-title">Tell us about the family</h2>
+        <p class="section-lead">
+          Share as much as you are comfortable sharing. Our team will follow up to
+          complete the screening conversation and explain the options.
+        </p>
+
+        <form
+          class="form-card mt-3"
+          id="referral"
+          action={`mailto:${site.email}`}
+          method="post"
+          enctype="text/plain"
+        >
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="referral-type">Type of referral <span class="req">*</span></label>
+              <select id="referral-type" name="referral_type" required>
+                <option value="Self-referral (parent or legal guardian)">
+                  Self-referral (parent or legal guardian)
+                </option>
+                <option value="External referral (professional)">
+                  External referral (professional)
+                </option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="referrer-name">Your name <span class="req">*</span></label>
+              <input
+                id="referrer-name"
+                name="referrer_name"
+                type="text"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="relationship">Your role</label>
+              <select id="relationship" name="relationship">
+                <option>Parent or legal guardian</option>
+                <option>Professional / community partner</option>
+                <option>Other family member</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="referrer-email">Email <span class="req">*</span></label>
+              <input
+                id="referrer-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="referrer-phone">Phone</label>
+              <input id="referrer-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+
+            <div class="field">
+              <label for="child-age">Child's age</label>
+              <input
+                id="child-age"
+                name="child_age"
+                type="text"
+                placeholder="For example: 18 months"
+              />
+            </div>
+
+            <div class="field">
+              <label for="community">Community</label>
+              <input id="community" name="community" type="text" autocomplete="address-level2" />
+            </div>
+
+            <div class="field field--full">
+              <label for="concern">Reason for referral <span class="req">*</span></label>
+              <textarea
+                id="concern"
+                name="concern"
+                required
+                placeholder="Tell us what you would like support with."
+              ></textarea>
+            </div>
+
+            <div class="field field--full">
+              <label for="service-interest">Service you are interested in</label>
+              <select id="service-interest" name="service_interest">
+                <option>Not sure — please advise</option>
+                <option>Home visiting</option>
+                <option>Group-based parenting programs</option>
+                <option>Screening &amp; referrals</option>
+                <option>Infant-parent attachment</option>
+                <option>Transition to school (EYE-DA)</option>
+                <option>Developmental child care</option>
+              </select>
+            </div>
+
+            <div class="field field--full">
+              <label for="consent" style="display:flex; gap:.6rem; align-items:flex-start; font-weight:500;">
+                <input
+                  id="consent"
+                  name="consent"
+                  type="checkbox"
+                  required
+                  style="width:18px; height:18px; margin-top:.2rem; flex:none;"
+                />
+                <span>
+                  I am the parent or legal guardian, or I have obtained legal
+                  consent from the parent or legal guardian to make this referral.
+                  <span class="req">*</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">
+              Send referral
+              <Icon name="arrow" size={16} stroke={2} />
+            </button>
+            <p class="form-note">
+              This form opens your email app addressed to {site.email}. You can
+              also fax referrals to {site.fax}.
+            </p>
+          </div>
+
+          <p
+            id="referral-status"
+            role="status"
+            hidden
+            style="margin-top:1rem; font-size:.9rem; color:var(--blue);"
+          >
+            Your email app should now open with the referral details. If it does
+            not, please email {site.email} or call {site.tollFree}.
+          </p>
+        </form>
+      </div>
+
+      <aside>
+        <div class="card" style="background: var(--sky-50); border-color:#d8eaf7;">
+          <h2 class="card-title" style="font-size:1.08rem;">Prefer to talk first?</h2>
+          <p class="card-text">
+            You do not need a form to ask a question. Call or email us and we will
+            help you figure out the next step.
+          </p>
+          <ul class="contact-list" style="margin-top:1.1rem;">
+            <li>
+              <span class="icon-badge" style="background:#fff;"><Icon name="phone" size={18} /></span>
+              <div>
+                <span class="contact-label">Toll-free</span>
+                <a class="contact-value" href="tel:+18552383694">{site.tollFree}</a>
+              </div>
+            </li>
+            <li>
+              <span class="icon-badge" style="background:#fff;"><Icon name="phone" size={18} /></span>
+              <div>
+                <span class="contact-label">Local</span>
+                <a class="contact-value" href="tel:+15068533061">{site.local}</a>
+              </div>
+            </li>
+            <li>
+              <span class="icon-badge" style="background:#fff;"><Icon name="mail" size={18} /></span>
+              <div>
+                <span class="contact-label">Email</span>
+                <a class="contact-value" href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
+            </li>
+            <li>
+              <span class="icon-badge" style="background:#fff;"><Icon name="clipboard" size={18} /></span>
+              <div>
+                <span class="contact-label">Fax</span>
+                <span class="contact-value">{site.fax}</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card mt-3">
+          <h2 class="card-title" style="font-size:1.08rem;">What happens next</h2>
+          <ol class="steps">
+            {
+              steps.map((step, index) => (
+                <li>
+                  <span class="step-num" aria-hidden="true">{index + 1}</span>
+                  <span>
+                    <strong>{step.title}</strong>
+                    <span class="step-text">{step.text}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById("referral");
+    const status = document.getElementById("referral-status");
+    if (!form) return;
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const lines = [
+        `Referral type: ${data.get("referral_type") || ""}`,
+        `Name: ${data.get("referrer_name") || ""}`,
+        `Role: ${data.get("relationship") || ""}`,
+        `Email: ${data.get("email") || ""}`,
+        `Phone: ${data.get("phone") || ""}`,
+        `Child's age: ${data.get("child_age") || ""}`,
+        `Community: ${data.get("community") || ""}`,
+        `Service interest: ${data.get("service_interest") || ""}`,
+        "",
+        "Reason for referral:",
+        `${data.get("concern") || ""}`,
+        "",
+        `Consent confirmed: ${data.get("consent") ? "Yes" : "No"}`,
+      ];
+      const subject = `Referral: ${data.get("referral_type") || "Website referral"}`;
+      window.location.href =
+        "mailto:reception@fecae.ca?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(lines.join("\n"));
+
+      if (status) status.hidden = false;
+    });
+  })();
+</script>
+
+<style>
+  .referral-layout {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.25rem);
+    align-items: start;
+  }
+
+  @media (min-width: 980px) {
+    .referral-layout {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+    }
+  }
+
+  .steps {
+    display: grid;
+    gap: 1.1rem;
+    list-style: none;
+    margin-top: 1.2rem;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .steps strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    color: var(--navy);
+  }
+
+  .step-text {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  lead?: string;
+  current: string;
+  parent?: { label: string; href: string };
+  eyebrow?: string;
+}
+
+const { title, lead, current, parent, eyebrow } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="/">Home</a></li>
+        {parent && (
+          <li>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href={parent.href}>{parent.label}</a>
+          </li>
+        )}
+        <li>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">{current}</span>
+        </li>
+      </ol>
+    </nav>
+
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

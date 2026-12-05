@@ -1,0 +1,182 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { sessions } from "../data/sessions";
+import { site } from "../data/site";
+
+const formatMonth = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleString("en-CA", { month: "short" });
+const formatDay = (iso: string) => new Date(`${iso}T12:00:00`).getDate();
+---
+
+<Base
+  title="Upcoming Sessions"
+  description="Upcoming FECAE parenting group sessions, including Circle of Security Parenting and Triple P Positive Parenting, with dates, times and locations."
+>
+  <PageHero
+    eyebrow="Upcoming sessions"
+    title="Upcoming sessions and group activities"
+    lead="Dates, times and locations for our currently scheduled group programs. Contact us to register or to ask about the next intake."
+    current="Upcoming Sessions"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="notice">
+        <Icon name="calendar" size={19} />
+        <p>
+          <strong>Please confirm with our office before attending.</strong>
+          Sessions are listed as currently published by FECAE. Schedules and
+          locations can change, and new dates are added through the year — call
+          <a href="tel:+15068533061">{site.local}</a> or email
+          <a href={`mailto:${site.email}`}>{site.email}</a> to confirm.
+        </p>
+      </div>
+
+      <div class="session-list">
+        {
+          sessions.map((session) => (
+            <article class="session-row">
+              <div class="date-badge date-badge--lg">
+                <span class="month">{formatMonth(session.start)}</span>
+                <span class="day">{formatDay(session.start)}</span>
+              </div>
+
+              <div class="session-row__body">
+                <div class="session-row__head">
+                  <h2 class="session-title">{session.title}</h2>
+                  <span class="pill">{session.program}</span>
+                </div>
+
+                <ul class="session-meta session-meta--grid">
+                  <li><Icon name="calendar" size={15} /> {session.dates}</li>
+                  <li><Icon name="clock" size={15} /> {session.time}</li>
+                  <li><Icon name="pin" size={15} /> {session.location}</li>
+                </ul>
+
+                <p class="session-desc">{session.description}</p>
+                {session.note && <p class="note-inline">{session.note}</p>}
+
+                <div class="session-row__actions">
+                  <a class="btn btn--primary btn--sm" href="/referrals">
+                    Register or ask a question
+                  </a>
+                  <a class="arrow-link" href="tel:+15068533061">
+                    <Icon name="phone" size={15} />
+                    {site.local}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How registration works</span>
+        <h2 class="section-title">Joining a session</h2>
+      </div>
+
+      <div class="grid grid--3">
+        <div class="card">
+          <h3 class="card-title" style="font-size:1.06rem;">1. Get in touch</h3>
+          <p class="card-text">
+            Call, email or send a referral letting us know which session you are
+            interested in.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="font-size:1.06rem;">2. We confirm details</h3>
+          <p class="card-text">
+            We confirm dates, times, location and whether childminding is
+            available for that session.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="font-size:1.06rem;">3. Join the group</h3>
+          <p class="card-text">
+            Attend the session and meet other parents and caregivers, facilitated
+            by one of our family educators.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .session-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .session-row {
+    display: flex;
+    gap: 1.35rem;
+    align-items: flex-start;
+    padding: clamp(1.35rem, 2.4vw, 1.9rem);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-xs);
+    transition:
+      border-color 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+
+  .session-row:hover {
+    border-color: #cfe4f5;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .date-badge--lg {
+    width: 74px;
+    padding-block: 0.8rem;
+  }
+
+  .session-row__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .session-row__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+  }
+
+  .session-row__head .session-title {
+    font-size: 1.22rem;
+  }
+
+  .session-meta--grid {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .session-row__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+
+  @media (max-width: 520px) {
+    .session-row {
+      flex-direction: column;
+    }
+  }
+</style>

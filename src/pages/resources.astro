@@ -1,0 +1,124 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { resourceCategories } from "../data/resources";
+import { site } from "../data/site";
+
+const anchors = ["parenting", "development", "libraries", "school"];
+---
+
+<Base
+  title="Links & Resources"
+  description="Helpful links for parents and community partners in Anglophone East: parenting programs, child development and health services, local libraries and school information."
+>
+  <PageHero
+    eyebrow="Links & resources"
+    title="Helpful links and community resources"
+    lead="Parenting support, child development services, libraries and school information for families and the professionals who support them."
+    current="Links & Resources"
+  />
+
+  <section class="section">
+    <div class="container">
+      <nav aria-label="Resource categories" class="resource-nav">
+        {
+          resourceCategories.map((category, index) => (
+            <a href={`#${anchors[index]}`} class="resource-nav__item">
+              <Icon name={category.icon} size={18} />
+              {category.title}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="grid grid--2 resource-grid">
+        {
+          resourceCategories.map((category, index) => (
+            <section class="resource-block" id={anchors[index]}>
+              <span class="icon-badge">
+                <Icon name={category.icon} size={23} />
+              </span>
+              <h2 class="mt-2">{category.title}</h2>
+              <p>{category.description}</p>
+              <ul class="link-list">
+                {category.links.map((link) => (
+                  <li>
+                    <a href={link.href} rel="noopener" target="_blank">
+                      <span>
+                        {link.label}
+                        {link.note && <span class="link-note">{link.note}</span>}
+                      </span>
+                      <Icon name="external" size={16} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="notice mt-4">
+        <Icon name="external" size={19} />
+        <p>
+          <strong>These links open other organizations' websites.</strong> They
+          are provided for information only. If a link is out of date, please let
+          us know at <a href={`mailto:${site.email}`}>{site.email}</a> so we can
+          update it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Need help finding something?"
+    headline="Not sure which resource fits your situation?"
+    text="Our team can point you in the right direction — whether that is one of our programs or another community service."
+  />
+</Base>
+
+<style>
+  .resource-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .resource-nav__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: none;
+    transition:
+      background-color 0.16s var(--ease),
+      border-color 0.16s var(--ease);
+  }
+
+  .resource-nav__item:hover {
+    background: var(--sky-50);
+    border-color: var(--sky);
+    color: var(--navy);
+  }
+
+  .resource-nav__item svg {
+    color: var(--blue);
+  }
+
+  .resource-grid {
+    scroll-margin-top: 6rem;
+  }
+
+  .resource-block {
+    scroll-margin-top: 6rem;
+  }
+</style>

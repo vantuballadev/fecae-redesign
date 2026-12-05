@@ -1,0 +1,5 @@
+# Preview proposal for Family & Early Childhood Anglophone East Inc.
+# Crawling is allowed on purpose so search engines can read the
+# "noindex, nofollow" tag on every page and drop it from their index.
+User-agent: *
+Allow: /
